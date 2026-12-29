@@ -209,6 +209,7 @@ PAGE = r'''<!doctype html>
 			updateCheck();
 		});
 		cell.addEventListener('keydown', event => {
+			if (cell.value && (event.key === 'Backspace' || event.key === 'Delete')) cell.select();
 			if (event.key === 'Backspace' && !cell.value && index > 0) cells[index - 1].focus();
 			if (event.key === 'ArrowLeft' && index > 0) cells[index - 1].focus();
 			if (event.key === 'ArrowRight' && index < cells.length - 1) cells[index + 1].focus();
